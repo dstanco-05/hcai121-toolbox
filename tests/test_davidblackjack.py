@@ -69,3 +69,14 @@ def test_split_identical_hand():
     game.stand()
     assert game.over
     assert (game.wins, game.ties, game.losses) == (1, 1, 0)
+
+    
+def test_split_ten_and_face_card():
+    # Player gets ♠ 10, ♦ K (both worth 10); Dealer gets ♣ 9, ♥ 8 (17)
+    deck = ["♣ 2", "♦ 8", "♠ 9", "♥ 8", "♣ 9", "♦ K", "♠ 10"]
+    game = BlackjackGame(deck=deck)
+    assert game.can_split()
+
+    game.split()
+    assert game.is_split
+    assert len(game.player_hands) == 2

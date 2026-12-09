@@ -5,11 +5,13 @@ import random
 SUITS = ["♠", "♥", "♦", "♣"]
 RANKS = ["2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K", "A"]
 
+
 def make_deck():
     """Return a shuffled standard 52-card deck (suit first, e.g. '♠ A')."""
     deck = [f"{suit} {rank}" for suit in SUITS for rank in RANKS]
     random.shuffle(deck)
     return deck
+
 
 def hand_value(hand):
     """Calculate the best Blackjack value for a list of cards (e.g. ['♠ A', '♦ 10'])."""
@@ -30,6 +32,7 @@ def hand_value(hand):
         aces -= 1
 
     return total
+
 
 class BlackjackGame:
     def __init__(self, deck=None):
@@ -66,15 +69,15 @@ class BlackjackGame:
         return self.player_hands[self.active_hand]
 
     def can_split(self):
-        """Return True if the player has two identical-rank cards and hasn't split yet."""
+        """Return True if the player has two cards of equal point value and hasn't split yet."""
         if self.over or self.is_split or len(self.player_hands[0]) != 2:
             return False
-        rank1 = self.player_hands[0][0].split()[1]
-        rank2 = self.player_hands[0][1].split()[1]
-        return rank1 == rank2
+        val1 = hand_value([self.player_hands[0][0]])
+        val2 = hand_value([self.player_hands[0][1]])
+        return val1 == val2
 
     def split(self):
-        """Split an identical two-card hand into two separate hands."""
+        """Split an identical-value two-card hand into two separate hands."""
         if not self.can_split():
             return
         card1, card2 = self.player_hands[0]
